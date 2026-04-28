@@ -1,0 +1,22 @@
+services:
+  mybooks-mongodb:
+    container_name: mybooks-mongodb
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mybooks-db:/data/db
+
+  mybooks:
+    container_name: mybooks
+    build:
+      context: .
+      dockerfile: MyBooks/Dockerfile
+    ports:
+      - "5000:80"
+    depends_on:
+      - mybooks-mongodb
+      
+volumes:
+  mybooks-db:
+
