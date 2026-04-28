@@ -17,8 +17,8 @@ namespace MyBooks.Controllers
             return Ok(await userFriendRepository.GetUserFriendsAsync());
         }
 
-        [HttpGet(Name = "GetUserFriends")]
-        public async Task<IActionResult> GetUserFriends(string userId)
+        [HttpGet(Name = "GetMyUserFriends")]
+        public async Task<IActionResult> GetMyUserFriends(string userId)
         {
             return Ok(await userFriendRepository.GetMyUserFriendsAsync(userId));
         }
